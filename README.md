@@ -3,11 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./achievements.svg" width="680" alt="ECPC finalist, Codeforces 300+, LeetCode 200+">
-</p>
-
-<p align="center">
-  <a href="https://leetcode.com/u/nelatawy/"><img src="https://leetcard.jacoblin.cool/nelatawy?colors=151517,45454b,d4d4d8,a1a1a8,ff2b2b,ff8a8a,ff4d4d,b02a2a&font=Fira_Code&radius=8&ext=heatmap" width="680" alt="Live LeetCode stats"></a>
+  <img src="./achievements.svg" width="680" alt="ECPC finalist, Codeforces 300+, LeetCode 250+">
 </p>
 
 <p align="center">
