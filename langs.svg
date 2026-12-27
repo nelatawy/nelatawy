@@ -1,65 +1,62 @@
-<svg viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg" width="480" height="250">
-  <defs>
-    <style>
-      .bg { fill: #161b22; }
-      .title { fill: #8b949e; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 11px; letter-spacing: 0.08em; }
-      .name { fill: #e6edf3; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 13px; font-weight: 500; }
-      .note { fill: #8b949e; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 11px; }
-      .track { fill: #21262d; }
-
-      .bar-java { fill: #D85A30; transform-origin: left center; animation: grow-java 1.0s 0.2s cubic-bezier(.4,0,.2,1) both; }
-      .bar-c    { fill: #378ADD; transform-origin: left center; animation: grow-c    1.0s 0.5s cubic-bezier(.4,0,.2,1) both; }
-      .bar-py   { fill: #639922; transform-origin: left center; animation: grow-py   1.0s 1.2s cubic-bezier(.4,0,.2,1) both; }
-      .bar-cpp  { fill: #5DCAA5; transform-origin: left center; animation: grow-cpp  1.0s 1.5s cubic-bezier(.4,0,.2,1) both; }
-
-      @keyframes grow-java { from { transform: scaleX(0); } to { transform: scaleX(0.92); } }
-      @keyframes grow-c    { from { transform: scaleX(0); } to { transform: scaleX(0.88); } }
-      @keyframes grow-py   { from { transform: scaleX(0); } to { transform: scaleX(0.60); } }
-      @keyframes grow-cpp  { from { transform: scaleX(0); } to { transform: scaleX(0.40); } }
-
-      .ic-java { fill: #F5C4B3; }
-      .ic-c    { fill: #B5D4F4; }
-      .ic-py   { fill: #C0DD97; }
-      .ic-cpp  { fill: #9FE1CB; }
-      .it-java { fill: #4A1B0C; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 11px; }
-      .it-c    { fill: #042C53; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 12px; font-weight: 700; }
-      .it-py   { fill: #173404; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 12px; }
-      .it-cpp  { fill: #04342C; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size: 10px; font-weight: 700; }
-    </style>
-  </defs>
-
-  <rect width="480" height="250" rx="10" class="bg"/>
-  <text x="20" y="28" class="title">LANGUAGES</text>
-
-  <!-- Java -->
-  <circle cx="38" cy="58" r="14" class="ic-java"/>
-  <text x="38" y="63" text-anchor="middle" class="it-java">☕</text>
-  <text x="62" y="54" class="name">Java  <tspan class="note">diehard fan</tspan></text>
-  <rect x="62" y="74" width="398" height="7" rx="3.5" class="track"/>
-  <rect x="62" y="74" width="398" height="7" rx="3.5" class="bar-java"/>
-
-  <!-- C -->
-  <circle cx="38" cy="108" r="14" class="ic-c"/>
-  <text x="38" y="113" text-anchor="middle" class="it-c">C</text>
-  <text x="62" y="104" class="name">C</text>
-  <text x="62" y="118" class="note">systems, shells, the real stuff</text>
-  <rect x="62" y="124" width="398" height="7" rx="3.5" class="track"/>
-  <rect x="62" y="124" width="398" height="7" rx="3.5" class="bar-c"/>
-
-  <!-- Python -->
-  <circle cx="38" cy="158" r="14" class="ic-py"/>
-  <text x="38" y="163" text-anchor="middle" class="it-py">🐍</text>
-  <text x="62" y="154" class="name">Python</text>
-  <text x="62" y="168" class="note">AI, scripting, glue code</text>
-  <rect x="62" y="174" width="398" height="7" rx="3.5" class="track"/>
-  <rect x="62" y="174" width="398" height="7" rx="3.5" class="bar-py"/>
-
-  <!-- C++ -->
-  <circle cx="38" cy="208" r="14" class="ic-cpp"/>
-  <text x="38" y="213" text-anchor="middle" class="it-cpp">C++</text>
-  <text x="62" y="204" class="name">C++</text>
-  <text x="62" y="218" class="note">competitive programming &amp; code that's unfortunately hard to write in raw C</text>
-  <rect x="62" y="224" width="398" height="7" rx="3.5" class="track"/>
-  <rect x="62" y="224" width="398" height="7" rx="3.5" class="bar-cpp"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity=".022"/></pattern>
+  <clipPath id="card"><rect x="0" y="0" width="800" height="360" rx="8"/></clipPath>
+</defs>
+<style>
+  text { text-rendering: geometricPrecision; }
+  .typed { animation: reveal 1.1s steps(14, end) both; }
+  .cursor { animation: blink 1s steps(1) infinite; }
+  .glitch { animation: glitch 8s steps(1) infinite; opacity: 0; }
+  .sweep { animation: sweep 12s linear infinite; }
+  @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes glitch {
+    0%, 91%, 100% { opacity: 0; transform: translate(0,0); }
+    92% { opacity: .75; transform: translate(-3px, 1px); }
+    93% { opacity: .55; transform: translate(3px, -1px); }
+    94% { opacity: .7; transform: translate(-2px, 0); }
+    95% { opacity: 0; }
+  }
+  @keyframes sweep { from { transform: translateY(0); } to { transform: translateY(560px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .glitch { display: none; }
+    .sweep { display: none; }
+  }
+</style>
+<rect x=".5" y=".5" width="799" height="359" rx="8" fill="#070709" stroke="#2a2a30"/>
+<text x="32" y="52" font-size="13" fill="#9b968c">nelatawy@profile:~$ <tspan fill="#ff2b2b">ls toolbox/</tspan></text>
+<text x="32" y="82" font-size="13" fill="#9b968c">Languages I reach for, and the rest of the toolbox on the shelf.</text>
+<line x1="32" y1="106" x2="768" y2="106" stroke="#ffffff1a"/>
+<text x="32" y="130" font-size="15" fill="#e8e4da"><tspan fill="#ff2b2b">$ </tspan>Java</text>
+<text x="126" y="130" font-size="12.5" fill="#9b968c">diehard fan</text>
+<text x="420" y="130" font-size="15" fill="#e8e4da"><tspan fill="#ff2b2b">$ </tspan>C</text>
+<text x="526" y="130" font-size="12.5" fill="#9b968c">systems, shells, the real stuff</text>
+<line x1="32" y1="158" x2="768" y2="158" stroke="#ffffff1a"/>
+<text x="32" y="182" font-size="15" fill="#e8e4da"><tspan fill="#ff2b2b">$ </tspan>Python</text>
+<text x="126" y="182" font-size="12.5" fill="#9b968c">AI, scripting, glue code</text>
+<text x="420" y="182" font-size="15" fill="#e8e4da"><tspan fill="#ff2b2b">$ </tspan>C++</text>
+<text x="526" y="182" font-size="12.5" fill="#9b968c">competitive programming &amp;</text>
+<text x="526" y="199" font-size="12.5" fill="#9b968c">code that's unfortunately hard</text>
+<text x="526" y="216" font-size="12.5" fill="#9b968c">to write in raw C</text>
+<line x1="32" y1="232" x2="768" y2="232" stroke="#ffffff1a"/>
+<text x="32" y="266" font-size="11" letter-spacing="1.6" fill="#9b968c">// MODULES AVAILABLE</text>
+<rect x="32" y="282" width="75.0" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="47" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Spring</text>
+<rect x="115.0" y="282" width="67.5" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="130.0" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Flask</text>
+<rect x="190.5" y="282" width="82.5" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="205.5" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Angular</text>
+<rect x="281.0" y="282" width="67.5" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="296.0" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Redis</text>
+<rect x="356.5" y="282" width="90.0" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="371.5" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Supabase</text>
+<rect x="454.5" y="282" width="82.5" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="469.5" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Arduino</text>
+<rect x="545.0" y="282" width="82.5" height="30" rx="2" fill="#0c0c0f" stroke="#ffffff1a"/>
+<text x="560.0" y="301" font-size="12" fill="#e8e4da"><tspan fill="#ff2b2b">+ </tspan>Blender</text>
+<g clip-path="url(#card)" aria-hidden="true">
+<rect x="0" y="0" width="800" height="360" fill="url(#scan)"/>
+</g>
 </svg>

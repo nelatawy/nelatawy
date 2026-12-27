@@ -1,13 +1,17 @@
 <p align="center">
-  <img src="./gitgraph.svg" width="680" alt="Nour El-Atawy, CSED student. Project graph and toolbox.">
+  <img src="./hero.svg" width="800" alt="Nour El-Atawy, CSED student at Alexandria University. ECPC finalist, Codeforces 300+, LeetCode 250+.">
 </p>
 
 <p align="center">
-  <img src="./achievements.svg" width="680" alt="ECPC finalist, Codeforces 300+, LeetCode 250+">
+  <img src="./gitgraph.svg" width="800" alt="Selected projects: Placnhella rework, FUS, Audio pipeline, Connect4 minimax and Sudoku CSP, DBUtil, PintOS, DigiLab, C-Json-Parser and Simple-C-Shell, and Chapp.">
 </p>
 
 <p align="center">
-  <img src="./links.svg" width="680" alt="GitHub, email, Codeforces and LeetCode handles">
+  <img src="./langs.svg" width="800" alt="Languages: Java, C, Python and C++. Toolbox: Spring, Flask, Angular, Redis, Supabase, Arduino and Blender.">
+</p>
+
+<p align="center">
+  <img src="./links.svg" width="800" alt="Contact: GitHub, email, Codeforces and LeetCode handles">
 </p>
 
 <p align="center">
