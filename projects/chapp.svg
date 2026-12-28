@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="66" viewBox="0 0 800 66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity=".022"/></pattern>
+  <clipPath id="card"><rect x="0" y="0" width="800" height="66" rx="6"/></clipPath>
+</defs>
+<rect x=".5" y=".5" width="799" height="65" rx="6" fill="#070709" stroke="#2a2a30"/>
+<line x1="34" y1="0" x2="34" y2="66" stroke="#ff2b2b52"/>
+<circle cx="34" cy="21" r="4.5" fill="#070709" stroke="#ff2b2b" stroke-width="2"/>
+<text x="56" y="22" font-size="10.5" letter-spacing=".8" fill="#ff2b2b">SYSTEMS</text>
+<text x="136" y="25" font-size="14.5" fill="#e8e4da">Chapp<tspan fill="#ff2b2b"> // </tspan>client-server chat in C</text>
+<text x="136" y="45" font-size="12.5" fill="#9b968c">Winsock.</text>
+<text x="766" y="25" font-size="12" text-anchor="end" fill="#9b968c">↗</text>
+<g clip-path="url(#card)" aria-hidden="true">
+  <rect x="0" y="0" width="800" height="66" fill="url(#scan)"/>
+</g>
+</svg>

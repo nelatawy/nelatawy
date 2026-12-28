@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nour El-Atawy — terminal profile</title>
+<style>
+  @font-face {
+    font-family: "Glass TTY";
+    src: local("Glass TTY VT220"), local("Glass_TTY_VT220");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Flexi VGA";
+    src: local("Flexi IBM VGA False"), local("Flexi_IBM_VGA_False");
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #070709;
+    --panel: #0c0c0f;
+    --line: rgba(255, 255, 255, .1);
+    --line-red: rgba(255, 43, 43, .32);
+    --text: #e8e4da;
+    --muted: #9b968c;
+    --red: #ff2b2b;
+    --red-soft: rgba(255, 43, 43, .12);
+    --mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
+    --display: "Glass TTY", "Flexi VGA", "DejaVu Sans Mono", monospace;
+    --vga: "Flexi VGA", "DejaVu Sans Mono", monospace;
+    --gutter: clamp(20px, 4vw, 56px);
+    --max: 1280px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--red); color: var(--bg); }
+
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+  }
+
+  /* Browser surfaces carried by the world */
+  * { scrollbar-color: var(--red) #111114; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #111114; }
+  ::-webkit-scrollbar-thumb { background: #7d1a1a; border: 2px solid #111114; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+  a { color: inherit; }
+
+  .skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--red);
+    color: #08080a;
+    font-weight: 700;
+    padding: 8px 14px;
+    text-decoration: none;
+  }
+  .skip:focus { transform: none; }
+
+  /* CRT overlay */
+  .crt {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px);
+  }
+  .crt::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -20vh;
+    height: 22vh;
+    background: linear-gradient(to bottom, transparent, rgba(255, 43, 43, .055), transparent);
+    animation: sweep 11s linear infinite;
+  }
+  .crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0, 0, 0, .62) 100%);
+  }
+
+  @keyframes sweep {
+    from { transform: translateY(0); }
+    to { transform: translateY(150vh); }
+  }
+
+  /* Top HUD */
+  .hud {
+    position: relative;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px var(--gutter);
+    border-bottom: 1px solid var(--line);
+    background: rgba(7, 7, 9, .86);
+    backdrop-filter: blur(8px);
+    font-family: var(--vga);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .hud-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .hud-brand .mark {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    animation: blink 1.2s steps(1) infinite;
+  }
+  .hud-brand .dim { color: var(--muted); }
+
+  .hud-right { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .hud-session { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-session span { color: var(--red); }
+
+  .replay {
+    appearance: none;
+    border: 1px solid var(--line-red);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    white-space: nowrap;
+  }
+  .replay:hover { background: var(--red); border-color: var(--red); color: #08080a; }
+
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: end;
+    padding-top: clamp(48px, 8vh, 96px);
+    padding-bottom: clamp(40px, 6vh, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prompt {
+    margin: 0 0 20px;
+    font-family: var(--vga);
+    font-size: 12px;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .prompt .path { color: var(--text); }
+  .prompt .cmd { color: var(--red); }
+
+  .name {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(3.3rem, 9.2vw, 8.4rem);
+    line-height: .88;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+    color: var(--text);
+    position: relative;
+    display: inline-block;
+  }
+  .name .line { display: block; }
+
+  /* occasional RGB split — one authored glitch moment */
+  .name.glitching::before,
+  .name.glitching::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .name.glitching::before {
+    color: var(--red);
+    transform: translate(-4px, 2px);
+    clip-path: inset(18% 0 54% 0);
+    opacity: .85;
+  }
+  .name.glitching::after {
+    color: #ff6b6b;
+    transform: translate(4px, -2px);
+    clip-path: inset(58% 0 12% 0);
+    opacity: .7;
+  }
+
+  .hello-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 22px;
+    font-family: var(--vga);
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--red);
+    letter-spacing: .02em;
+    min-height: 1.4em;
+  }
+  .hello-prefix { color: var(--muted); }
+  .typed {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    width: 14ch;
+  }
+  .typed.playing { animation: type 1.1s steps(14, end) both; }
+  @keyframes type { from { width: 0; } to { width: 14ch; } }
+
+  .cursor {
+    display: inline-block;
+    width: .62ch;
+    height: 1.05em;
+    background: var(--red);
+    vertical-align: -0.14em;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .bio {
+    max-width: 56ch;
+    margin: 24px 0 0;
+    font-size: clamp(15px, 1.35vw, 17px);
+    color: #cfcabf;
+  }
+  .bio .dim { color: var(--muted); }
+
+  .hero-log {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    font-family: var(--vga);
+    font-size: 12px;
+    letter-spacing: .03em;
+    color: var(--text);
+  }
+  .hero-log .plus { color: var(--red); margin-right: 6px; }
+  .hero-log .note { color: var(--muted); }
+
+  /* Hero boot pane */
+  .boot {
+    border-top: 1px solid var(--line-red);
+    padding-top: 16px;
+    align-self: end;
+    font-family: var(--vga);
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: .02em;
+  }
+  .boot-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--red);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: 11px;
+  }
+  .boot-head .dim { color: var(--muted); }
+  .boot-list { list-style: none; margin: 0; padding: 0; }
+  .boot-list li { display: flex; gap: 12px; color: var(--text); }
+  .boot-list .ok { color: var(--red); flex: none; }
+  .boot-list .muted { color: var(--muted); }
+  .boot-secret {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Session layout */
+  .session-grid {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+    padding-bottom: 80px;
+  }
+
+  .rail {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    padding-top: 40px;
+    font-family: var(--vga);
+    font-size: 12px;
+    letter-spacing: .04em;
+  }
+  .rail-label {
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .12em;
+    margin: 0 0 14px;
+  }
+  .rail ul { list-style: none; margin: 0; padding: 0; }
+  .rail li + li { margin-top: 2px; }
+  .rail a {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .15s ease, transform .15s ease;
+  }
+  .rail a .sigil { color: var(--red); opacity: 0; transition: opacity .15s ease; }
+  .rail a:hover, .rail a:focus-visible, .rail a.active {
+    color: var(--text);
+    transform: translateX(3px);
+  }
+  .rail a:hover .sigil, .rail a.active .sigil { opacity: 1; }
+  .rail-foot {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: .03em;
+  }
+  .rail-foot .ok { color: var(--red); }
+
+  .sections { min-width: 0; }
+  .block { padding: clamp(36px, 5vw, 56px) 0; border-bottom: 1px solid var(--line); }
+  .block:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .cmdline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 28px;
+    font-family: var(--vga);
+    font-size: 16px;
+    letter-spacing: .02em;
+  }
+  .cmdline .user { color: var(--muted); }
+  .cmdline .cmd { color: var(--red); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Work graph */
+  .graph { list-style: none; margin: 0; padding: 0; }
+  .commit {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 92px minmax(0, 1fr);
+    gap: 0 16px;
+    padding: 15px 0 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .commit:last-child { border-bottom: 0; }
+  .commit::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-red);
+  }
+  .commit:first-child::before { top: 50%; }
+  .commit:last-child::before { bottom: 50%; }
+  .commit .node {
+    position: relative;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    margin: 5px 0 0 3px;
+    background: var(--bg);
+    border: 2px solid var(--red);
+    border-radius: 50%;
+  }
+  .commit:hover .node { background: var(--red); }
+  .commit .tag {
+    font-family: var(--vga);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--red);
+    padding-top: 3px;
+  }
+  .commit .tag.redacted { color: var(--muted); border: 1px dashed var(--line); padding: 2px 4px; height: fit-content; }
+  .commit .body { min-width: 0; }
+  .commit h3 {
+    margin: 0;
+    font-family: var(--vga);
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: .01em;
+    color: var(--text);
+  }
+  .commit h3 .sep { color: var(--red); margin: 0 6px; }
+  .commit p { margin: 4px 0 0; color: var(--muted); font-size: 13px; max-width: 72ch; }
+  .commit.is-redacted h3 { color: var(--muted); letter-spacing: .08em; }
+  .commit.is-redacted p { color: var(--muted); }
+  .commit h3 a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--line-red);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .commit h3 a:hover,
+  .commit h3 a:focus-visible {
+    color: var(--red);
+    border-color: var(--red);
+  }
+  .commit .ext { font-size: .85em; }
+
+  /* Stack */
+  .stack-intro { margin: 0 0 28px; color: var(--muted); max-width: 64ch; font-size: 13px; }
+  .langs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+    margin-bottom: 34px;
+  }
+  .lang {
+    display: grid;
+    grid-template-columns: minmax(84px, auto) 1fr;
+    gap: 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .lang .key {
+    font-family: var(--vga);
+    font-size: 15px;
+    color: var(--text);
+  }
+  .lang .key::before { content: "$ "; color: var(--red); }
+  .lang p { margin: 0; color: var(--muted); font-size: 13px; }
+
+  .modules-label {
+    margin: 0 0 12px;
+    font-family: var(--vga);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .modules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .modules li {
+    font-family: var(--vga);
+    font-size: 12px;
+    letter-spacing: .03em;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--panel);
+    transition: border-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  .modules li::before { content: "+ "; color: var(--red); }
+  .modules li:hover { border-color: var(--line-red); color: var(--red); transform: translateY(-1px); }
+
+  /* Contact */
+  .contact-list { list-style: none; margin: 0; padding: 0; }
+  .contact-list li { border-top: 1px solid var(--line); }
+  .contact-list li:last-child { border-bottom: 1px solid var(--line); }
+  .contact-list a {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 20px;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 4px;
+    text-decoration: none;
+    transition: background-color .15s ease, padding-left .15s ease;
+  }
+  .contact-list a:hover, .contact-list a:focus-visible {
+    background: var(--red-soft);
+    padding-left: 12px;
+  }
+  .contact-list .label {
+    font-family: var(--vga);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .contact-list .value {
+    font-size: 14px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .contact-list .arrow { color: var(--muted); transition: color .15s ease, transform .15s ease; }
+  .contact-list a:hover .arrow { color: var(--red); transform: translateX(3px); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px var(--gutter) 36px;
+    font-family: var(--vga);
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+  }
+  .footer-inner .ok { color: var(--red); }
+  .footer-tag { text-transform: uppercase; letter-spacing: .1em; }
+
+  @media (max-width: 1020px) {
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .boot { max-width: 520px; }
+    .session-grid { grid-template-columns: 1fr; gap: 0; }
+    .rail {
+      position: static;
+      padding-top: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+    }
+    .rail-label { margin: 0; }
+    .rail ul { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .rail li + li { margin-top: 0; }
+    .rail a { padding: 4px 0; }
+    .rail-foot { display: none; }
+    .sections { padding-top: 8px; }
+  }
+
+  @media (max-width: 700px) {
+    .hud-session { display: none; }
+    .name { font-size: clamp(2.8rem, 15.5vw, 5rem); }
+    .langs { grid-template-columns: 1fr; }
+    .commit { grid-template-columns: 24px 78px minmax(0, 1fr); gap: 0 10px; }
+    .commit::before { left: 6px; }
+    .commit .node { margin-left: 1px; }
+    .contact-list a { grid-template-columns: 1fr 20px; gap: 4px 12px; }
+    .contact-list .label { grid-column: 1 / -1; }
+    .contact-list .arrow { grid-row: 2; grid-column: 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .crt::before { display: none; }
+    .typed { width: auto; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="hud-brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>nelatawy<span class="dim"> // </span>profile</span>
+    </div>
+    <div class="hud-right">
+      <span class="hud-session">status <span>online</span> &nbsp;/&nbsp; target /profile</span>
+      <button class="replay" id="replay" type="button">[ replay ]</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-main">
+        <p class="prompt">
+          <span class="path">nelatawy@profile</span>:~$ <span class="cmd">whoami</span>
+        </p>
+
+        <h1 class="name" id="name" data-text="Nour El-Atawy">
+          <span class="line">Nour</span>
+          <span class="line">El-Atawy</span>
+        </h1>
+
+        <p class="hello-row">
+          <span class="hello-prefix" aria-hidden="true">&gt;</span>
+          <span class="sr-only">hello, friend.</span>
+          <span class="typed" id="typed" aria-hidden="true">hello, friend.</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </p>
+
+        <p class="bio">
+          CSED student @ Alexandria University who enjoys building things.
+        </p>
+
+        <ul class="hero-log" aria-label="Achievements">
+          <li><span class="plus" aria-hidden="true">[+]</span>ECPC finalist</li>
+          <li><span class="plus" aria-hidden="true">[+]</span>Codeforces 300+</li>
+          <li><span class="plus" aria-hidden="true">[+]</span>LeetCode 250+</li>
+        </ul>
+      </div>
+
+      <aside class="boot" aria-label="System status">
+        <div class="boot-head">
+          <span>// system.boot</span>
+          <span class="dim">tty0</span>
+        </div>
+        <ul class="boot-list">
+          <li><span class="ok">[ OK ]</span><span>mounted <span class="muted">/systems</span></span></li>
+          <li><span class="ok">[ OK ]</span><span>mounted <span class="muted">/backend</span></span></li>
+          <li><span class="ok">[ OK ]</span><span>mounted <span class="muted">/ai</span></span></li>
+          <li><span class="ok">[ OK ]</span><span>reached target: <span class="muted">profile</span></span></li>
+        </ul>
+        <div class="boot-secret" aria-hidden="true">0x7F?? #x9$Qz_7&amp;kV [redacted]</div>
+      </aside>
+    </section>
+
+    <div class="session-grid">
+      <nav class="rail" aria-label="Sections">
+        <p class="rail-label">// session.log</p>
+        <ul>
+          <li><a href="#work"><span class="sigil" aria-hidden="true">&gt;</span>git_log</a></li>
+          <li><a href="#stack"><span class="sigil" aria-hidden="true">&gt;</span>toolbox</a></li>
+          <li><a href="#contact"><span class="sigil" aria-hidden="true">&gt;</span>contact</a></li>
+        </ul>
+        <div class="rail-foot">
+          <div><span class="ok">[ OK ]</span> target reached</div>
+          <div>tty0 // profile</div>
+        </div>
+      </nav>
+
+      <div class="sections">
+        <section class="block" id="work" aria-labelledby="work-h">
+          <h2 id="work-h" class="sr-only">Projects</h2>
+          <p class="cmdline">
+            <span class="user">nelatawy@profile:~$</span>
+            <span class="cmd">git log --graph --all --oneline</span>
+          </p>
+
+          <ol class="graph">
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">rework</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/PlanchellaApp" target="_blank" rel="noopener">Placnhella rework <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+              </div>
+            </li>
+            <li class="commit is-redacted">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag redacted">backend</span>
+              <div class="body">
+                <h3><a href="https://ysfw.github.io/signal-unknown/" target="_blank" rel="noopener" title="spawn — signal-unknown">#x9$Qz_7&amp;kV [redacted] <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>▓▒░█▓ %&amp;@#! ▒▒░ 0x7F?? █▓▒░▓</p>
+              </div>
+            </li>
+            <li class="commit is-redacted">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag redacted">backend</span>
+              <div class="body">
+                <h3>░▒▓█ ??#$^ ▓▓▒ &amp;*!@ ▒░█▓▒</h3>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">ai</span>
+              <div class="body">
+                <h3>FUS<span class="sep">//</span>follow-up chatbot for real estate</h3>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">ai</span>
+              <div class="body">
+                <h3>Audio pipeline<span class="sep">//</span>async workflows</h3>
+                <p>Streaming, concurrency, logging.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">ai</span>
+              <div class="body">
+                <h3>Connect4 minimax &amp; Sudoku CSP</h3>
+                <p>Alpha-beta pruning, AC-3 with backtracking.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">backend</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/DBUtils" target="_blank" rel="noopener">DBUtil <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>JSON schema to ERD and relational model. Relational algebra queries with a custom parser.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">systems</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/CSEx61-PintOS" target="_blank" rel="noopener">PintOS <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>Fair-share scheduler, file descriptors.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">systems</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/DigiLab" target="_blank" rel="noopener">DigiLab <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>Quine-McCluskey, FSMs, custom flip-flops.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">systems</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/CJson-Parser" target="_blank" rel="noopener">C-Json-Parser <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>JSON parser in C.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">systems</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/Simple-Shell" target="_blank" rel="noopener">Simple-C-Shell <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>Unix-style shell in C.</p>
+              </div>
+            </li>
+            <li class="commit">
+              <span class="node" aria-hidden="true"></span>
+              <span class="tag">systems</span>
+              <div class="body">
+                <h3><a href="https://github.com/nelatawy/Chapp-Prototype" target="_blank" rel="noopener">Chapp<span class="sep">//</span>client-server chat in C <span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+                <p>Winsock.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="block" id="stack" aria-labelledby="stack-h">
+          <h2 id="stack-h" class="sr-only">Languages and toolbox</h2>
+          <p class="cmdline">
+            <span class="user">nelatawy@profile:~$</span>
+            <span class="cmd">ls toolbox/</span>
+          </p>
+
+          <p class="stack-intro">Languages I reach for, and the rest of the toolbox on the shelf.</p>
+
+          <div class="langs">
+            <div class="lang">
+              <span class="key">Java</span>
+              <p>diehard fan</p>
+            </div>
+            <div class="lang">
+              <span class="key">C</span>
+              <p>systems, shells, the real stuff</p>
+            </div>
+            <div class="lang">
+              <span class="key">Python</span>
+              <p>AI, scripting, glue code</p>
+            </div>
+            <div class="lang">
+              <span class="key">C++</span>
+              <p>competitive programming &amp; code that's unfortunately hard to write in raw C</p>
+            </div>
+          </div>
+
+          <p class="modules-label">// modules available</p>
+          <ul class="modules" aria-label="Tools and frameworks">
+            <li>Spring</li>
+            <li>Flask</li>
+            <li>Angular</li>
+            <li>Redis</li>
+            <li>Supabase</li>
+            <li>Arduino</li>
+            <li>Blender</li>
+          </ul>
+        </section>
+
+        <section class="block" id="contact" aria-labelledby="contact-h">
+          <h2 id="contact-h" class="sr-only">Contact</h2>
+          <p class="cmdline">
+            <span class="user">nelatawy@profile:~$</span>
+            <span class="cmd">cat contact.txt</span>
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <a href="https://github.com/nelatawy">
+                <span class="label">GitHub</span>
+                <span class="value">github.com/nelatawy</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:nour.atawy2015@gmail.com">
+                <span class="label">Email</span>
+                <span class="value">nour.atawy2015@gmail.com</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://codeforces.com/profile/nelatawy">
+                <span class="label">Codeforces</span>
+                <span class="value">codeforces.com/profile/nelatawy</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://leetcode.com/u/nelatawy/">
+                <span class="label">LeetCode</span>
+                <span class="value">leetcode.com/u/nelatawy/</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span><span class="ok">[ OK ]</span> reached target: profile</span>
+      <span class="footer-tag">nelatawy // profile // 0x7F</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var name = document.getElementById('name');
+      var typed = document.getElementById('typed');
+      var replay = document.getElementById('replay');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var glitchTimer;
+
+      function runTyping() {
+        typed.classList.remove('playing');
+        void typed.offsetWidth;
+        if (!reduce.matches) typed.classList.add('playing');
+      }
+
+      function runGlitch() {
+        if (reduce.matches) return;
+        name.classList.remove('glitching');
+        void name.offsetWidth;
+        name.classList.add('glitching');
+        window.setTimeout(function () { name.classList.remove('glitching'); }, 260);
+      }
+
+      function cycle() {
+        runGlitch();
+        window.clearTimeout(glitchTimer);
+        glitchTimer = window.setTimeout(cycle, 7400);
+      }
+
+      runTyping();
+      glitchTimer = window.setTimeout(cycle, 2600);
+
+      replay.addEventListener('click', function () {
+        runTyping();
+        cycle();
+      });
+
+      if (!reduce.matches) {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+        var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              links.forEach(function (a, i) {
+                a.classList.toggle('active', targets[i] === entry.target);
+              });
+            });
+          }, { rootMargin: '-35% 0px -55% 0px' });
+          targets.forEach(function (t) { if (t) io.observe(t); });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

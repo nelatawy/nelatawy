@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="58" viewBox="0 0 800 58" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity=".022"/></pattern>
+  <clipPath id="card"><rect x="0" y="0" width="800" height="58" rx="6"/></clipPath>
+</defs>
+<rect x=".5" y="0.5" width="799" height="57" rx="6" fill="#070709" stroke="#2a2a30"/>
+<text x="32" y="37" font-size="19" fill="#9b968c">nelatawy@profile:~$ <tspan fill="#ff2b2b">git log --graph --all --oneline</tspan></text>
+<g clip-path="url(#card)" aria-hidden="true">
+  <rect x="0" y="0" width="800" height="58" fill="url(#scan)"/>
+</g>
+</svg>

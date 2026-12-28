@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="46" viewBox="0 0 800 46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity=".022"/></pattern>
+  <clipPath id="card"><rect x="0" y="0" width="800" height="46" rx="6"/></clipPath>
+</defs>
+<rect x=".5" y=".5" width="799" height="45" rx="6" fill="#070709" stroke="#2a2a30"/>
+<text x="38" y="28" font-size="10.5" letter-spacing="1.2" fill="#ff2b2b">CODEFORCES</text>
+<text x="172" y="28" font-size="13.5" fill="#e8e4da">codeforces.com/profile/nelatawy</text>
+<text x="760" y="28" font-size="14" text-anchor="end" fill="#9b968c">→</text>
+<g clip-path="url(#card)" aria-hidden="true">
+  <rect x="0" y="0" width="800" height="46" fill="url(#scan)"/>
+</g>
+</svg>
